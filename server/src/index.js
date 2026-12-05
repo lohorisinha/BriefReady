@@ -15,8 +15,15 @@ const MAX_CHARS = 5000
 const MIN_CHARS = 5
 const MAX_REPLY_CHARS = 2000
 
+const ORIGINS = (process.env.CORS_ORIGINS || 'http://localhost:5173')
+  .split(',')
+  .map((item) => item.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
+
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1)
+
 app.use(helmet())
-app.use(cors({ origin: ['http://localhost:5173'] }))
+app.use(cors({ origin: ORIGINS }))
 app.use(express.json({ limit: '20kb' }))
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 30 }))
 app.use('/api/reply/ai', rateLimit({ windowMs: 60_000, limit: 10 }))
@@ -128,5 +135,5 @@ app.post('/api/analyse', async (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`BriefReady API on http://localhost:${PORT}`)
+  console.log(`BriefReady API on port ${PORT}`)
 })
