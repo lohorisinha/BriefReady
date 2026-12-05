@@ -1,3 +1,5 @@
+import { normaliseType } from './types'
+
 const KEY = 'briefready:v1'
 const STATUSES = ['confirmed', 'unclear', 'missing']
 
@@ -37,6 +39,7 @@ export function loadSaved() {
 
     return {
       text: data.text,
+      type: normaliseType(data.type),
       rows: data.rows,
       vague: Array.isArray(data.vague) ? data.vague : [],
       notice: typeof data.notice === 'string' ? data.notice : null,

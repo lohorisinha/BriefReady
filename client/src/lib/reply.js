@@ -1,8 +1,8 @@
-async function post(path, reply, open, signal) {
+async function post(path, reply, open, type, signal) {
   const response = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ reply, open }),
+    body: JSON.stringify({ reply, open, type }),
     signal,
   })
 
@@ -24,10 +24,10 @@ async function post(path, reply, open, signal) {
   return body
 }
 
-export function sendReply(reply, open, signal) {
-  return post('/api/reply', reply, open, signal)
+export function sendReply(reply, open, type, signal) {
+  return post('/api/reply', reply, open, type, signal)
 }
 
-export function sendReplyAi(reply, open, signal) {
-  return post('/api/reply/ai', reply, open, signal)
+export function sendReplyAi(reply, open, type, signal) {
+  return post('/api/reply/ai', reply, open, type, signal)
 }

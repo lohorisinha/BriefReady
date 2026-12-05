@@ -4,6 +4,7 @@ import { sendReply, sendReplyAi } from './reply'
 import { clearSaved, loadSaved, saveBrief } from './storage'
 import { buildExample } from './examples'
 import { describeMask, maskText, parseNames } from './mask'
+import { normaliseType } from './types'
 
 const STEP_DELAY_MS = 140
 const MAX_USER_VALUE = 300
@@ -15,6 +16,7 @@ const initialState = {
   text: '',
   raw: '',
   names: '',
+  type: 'website',
   masked: null,
   rows: [],
   vague: [],
@@ -37,6 +39,7 @@ function init() {
     ...initialState,
     phase: 'review',
     text: saved.text,
+    type: saved.type,
     rows: saved.rows,
     vague: saved.vague,
     notice: saved.notice,
@@ -170,6 +173,8 @@ function reducer(state, action) {
       return { ...state, text: action.text, error: null }
     case 'names':
       return { ...state, names: action.names }
+    case 'projectType':
+      return { ...state, type: normaliseType(action.value) }
     case 'begin':
       return {
         ...initialState,
@@ -177,6 +182,7 @@ function reducer(state, action) {
         text: action.text,
         raw: action.raw,
         names: state.names,
+        type: normaliseType(action.projectType),
         masked: action.masked,
       }
     case 'event':
@@ -186,6 +192,7 @@ function reducer(state, action) {
         ...initialState,
         phase: 'review',
         text: action.text,
+        type: 'website',
         rows: action.rows,
         vague: action.vague,
         mode: 'example',
@@ -268,6 +275,7 @@ export function useBrief() {
     if (ready) {
       saveBrief({
         text: state.text,
+        type: state.type,
         rows: state.rows,
         vague: state.vague,
         notice: state.notice,
@@ -285,6 +293,7 @@ export function useBrief() {
     state.rows,
     state.vague,
     state.text,
+    state.type,
     state.notice,
     state.mode,
     state.masked,
@@ -326,22 +335,34 @@ export function useBrief() {
     dispatch({ type: 'names', names })
   }, [])
 
+  const setProjectType = useCallback((value) => {
+    dispatch({ type: 'projectType', value })
+  }, [])
+
   const analyse = useCallback(
     async (rawText, rawNames = '') => {
       const raw = rawText.trim()
       if (raw.length < 5) return
 
+      const projectType = state.type
       const result = maskText(raw, parseNames(rawNames))
 
       stop()
       clearSaved()
       const current = new AbortController()
       controller.current = current
-      dispatch({ type: 'begin', text: result.text, raw, masked: describeMask(result.counts) })
+      dispatch({
+        type: 'begin',
+        text: result.text,
+        raw,
+        projectType,
+        masked: describeMask(result.counts),
+      })
 
       try {
         await streamAnalysis(
           result.text,
+          projectType,
           (event) => {
             queue.current.push(event)
             drain()
@@ -356,7 +377,7 @@ export function useBrief() {
         dispatch({ type: 'fail', message: err.message })
       }
     },
-    [drain, stop]
+    [drain, stop, state.type]
   )
 
   const openExample = useCallback(
@@ -389,7 +410,10 @@ export function useBrief() {
   const sendClientReply = useCallback(
     async (reply, open, via = 'rules') => {
       const masked = maskText(reply, parseNames(state.names))
-      const body = via === 'ai' ? await sendReplyAi(masked.text, open) : await sendReply(masked.text, open)
+      const body =
+        via === 'ai'
+          ? await sendReplyAi(masked.text, open, state.type)
+          : await sendReply(masked.text, open, state.type)
       dispatch({
         type: 'reply',
         via,
@@ -400,7 +424,7 @@ export function useBrief() {
       })
       return body
     },
-    [state.names]
+    [state.names, state.type]
   )
 
   const showReceipt = useCallback(() => {
@@ -421,6 +445,7 @@ export function useBrief() {
     state,
     setText,
     setNames,
+    setProjectType,
     analyse,
     openExample,
     edit,
