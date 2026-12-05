@@ -42,3 +42,39 @@ export function buildChecklist(rows, decisions) {
     open: ordered.filter((row) => row.status !== 'confirmed' || row.userValue).map(openItem),
   }
 }
+
+function agreedLine(item) {
+  if (item.aiRead) {
+    return `- ${item.label}: "${item.value}" (${item.source}, read by AI, quote checked by code)`
+  }
+  const said = item.quote ? ` Client said: "${item.quote}"` : ''
+  return `- ${item.label}: ${item.value}.${said} (${item.source})`
+}
+
+function openLine(item) {
+  if (item.status === 'user') {
+    return `- ${item.label}: To be confirmed. Added by you, not the client's words: ${item.userValue}`
+  }
+  if (item.status === 'unclear' && item.quote) {
+    return `- ${item.label}: To be confirmed. Client said "${item.quote}", which is unclear`
+  }
+  if (item.status === 'unclear' && item.note) {
+    return `- ${item.label}: To be confirmed. ${item.note}`
+  }
+  return `- ${item.label}: To be confirmed`
+}
+
+export function formatBrief(checklist, typeName) {
+  const agreed = checklist?.agreed ?? []
+  const open = checklist?.open ?? []
+
+  return [
+    `PROJECT BRIEF (${typeName})`,
+    '',
+    'AGREED WITH THE CLIENT',
+    ...(agreed.length ? agreed.map(agreedLine) : ['- Nothing is agreed yet']),
+    '',
+    'TO BE CONFIRMED',
+    ...(open.length ? open.map(openLine) : ['- Nothing left to confirm']),
+  ].join('\n')
+}

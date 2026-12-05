@@ -7,11 +7,13 @@ import QuestionsPane from './QuestionsPane'
 import ScopeScreen from './ScopeScreen'
 import { useTemplate } from '../lib/useTemplate'
 import { typeLabel } from '../lib/types'
+import { buildChecklist, formatBrief } from '../lib/checklist'
 
 export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAsk, onReply, onReceipt }) {
   const { rows, vague, text, type, activeId, notice, error, finished, masked, asked, log, replyResult } = state
   const { decisions, failed } = useTemplate(type)
   const [scopeOpen, setScopeOpen] = useState(false)
+  const [copyState, setCopyState] = useState('idle')
   const settled = rows.filter((row) => row.status === 'confirmed' && !row.userValue).length
   const added = rows.filter((row) => row.userValue).length
   const total = rows.length || 12
@@ -22,6 +24,17 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
     () => rows.map((row) => (row.userValue ? { ...row, start: null, end: null } : row)),
     [rows]
   )
+
+  async function copyBrief() {
+    const brief = formatBrief(buildChecklist(rows, decisions), typeLabel(type))
+    try {
+      await navigator.clipboard.writeText(brief)
+      setCopyState('copied')
+    } catch {
+      setCopyState('failed')
+    }
+    setTimeout(() => setCopyState('idle'), 2500)
+  }
 
   if (scopeOpen) return <ScopeScreen state={state} onBack={() => setScopeOpen(false)} />
 
@@ -71,7 +84,17 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
           <OriginalPane text={text} rows={traceRows} vague={vague} activeId={activeId} onSelect={onSelect} />
         </div>
         <div className="pane">
-          <h2 className="pane-title">Brief</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="pane-title">Brief</h2>
+            <div className="flex items-center gap-3">
+              <span role="status" className="mono muted text-xs">
+                {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed, select the text instead' : ''}
+              </span>
+              <button type="button" className="btn btn--small" disabled={!canReceipt} onClick={copyBrief}>
+                Copy brief
+              </button>
+            </div>
+          </div>
           <BriefPane
             rows={rows}
             decisions={decisions}
