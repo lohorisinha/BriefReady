@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { collectReadings } from '../lib/readings'
+import { EFFORT_LABELS, collectReadings } from '../lib/readings'
 
 export default function ReadingsPane({ vague }) {
   const items = useMemo(() => collectReadings(vague), [vague])
@@ -12,7 +12,8 @@ export default function ReadingsPane({ vague }) {
         Possible readings
       </h3>
       <p className="notice mt-2">
-        Suggestions only, from a fixed list. They are not the client’s words and never change the brief.
+        Suggestions only, from a fixed list. They are not the client’s words and never change the brief. Effort is a
+        rough guide, not an estimate.
       </p>
       <ul className="receipt-list mt-3">
         {items.map((item) => (
@@ -20,7 +21,9 @@ export default function ReadingsPane({ vague }) {
             <span className="mono text-xs">“{item.word}” could mean:</span>
             <ul className="receipt-list text-xs">
               {item.readings.map((reading) => (
-                <li key={reading}>{reading}</li>
+                <li key={reading.text}>
+                  {reading.text} <span className="mono muted">[ {EFFORT_LABELS[reading.effort]} ]</span>
+                </li>
               ))}
             </ul>
           </li>

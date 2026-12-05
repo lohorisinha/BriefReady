@@ -1,5 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import { collectReadings, readingsFor } from './readings'
+import { EFFORT_LABELS, collectReadings, readingsFor } from './readings'
+
+const KNOWN = [
+  'modern',
+  'simple',
+  'quickly',
+  'quick',
+  'asap',
+  'urgent',
+  'soon',
+  'jaldi chahiye',
+  'jaldi',
+  'turant',
+  'fatafat',
+  'taratari',
+  'fast',
+  'clean',
+  'minimal',
+  'nice',
+  'good',
+  'attractive',
+  'badhiya',
+  'accha',
+  'sundor',
+  'professional',
+  'user-friendly',
+  'premium',
+]
 
 describe('readingsFor', () => {
   it('finds readings case-insensitively', () => {
@@ -13,6 +40,23 @@ describe('readingsFor', () => {
   it('returns null for unknown words and bad input', () => {
     expect(readingsFor('purple')).toBeNull()
     expect(readingsFor(undefined)).toBeNull()
+  })
+
+  it('gives every reading text and a known effort level', () => {
+    for (const word of KNOWN) {
+      const readings = readingsFor(word)
+      expect(readings.length).toBeGreaterThanOrEqual(2)
+      for (const reading of readings) {
+        expect(typeof reading.text).toBe('string')
+        expect(reading.text.length).toBeGreaterThan(0)
+        expect(Object.keys(EFFORT_LABELS)).toContain(reading.effort)
+      }
+    }
+  })
+
+  it('shows a real spread of effort for the word modern', () => {
+    const levels = new Set(readingsFor('modern').map((reading) => reading.effort))
+    expect(levels.size).toBeGreaterThan(1)
   })
 })
 

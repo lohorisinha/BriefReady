@@ -1,70 +1,80 @@
+export const EFFORT_LABELS = {
+  low: 'LOW EFFORT',
+  medium: 'MEDIUM EFFORT',
+  high: 'HIGH EFFORT',
+}
+
+function r(text, effort) {
+  return { text, effort }
+}
+
 const GROUPS = [
   {
     words: ['modern'],
     readings: [
-      'A clean, current look with plenty of white space',
-      'Bold colours, large type or animation',
-      'Built with up-to-date technology',
+      r('A clean, current look with plenty of white space', 'low'),
+      r('Bold colours, large type or animation', 'high'),
+      r('Built with up-to-date technology', 'medium'),
     ],
   },
   {
     words: ['simple'],
     readings: [
-      'Few pages and little content',
-      'A minimal design with few elements',
-      'Easy for visitors to use, whatever the size',
+      r('Few pages and little content', 'low'),
+      r('A minimal design with few elements', 'low'),
+      r('Easy for visitors to use, whatever the size', 'medium'),
     ],
   },
   {
     words: ['quickly', 'quick', 'asap', 'urgent', 'soon', 'jaldi chahiye', 'jaldi', 'turant', 'fatafat', 'taratari'],
     readings: [
-      'A fixed date within days',
-      'Within a few weeks',
-      'Before a specific event, still to be named',
+      r('A fixed date within days', 'high'),
+      r('Within a few weeks', 'medium'),
+      r('Before a specific event, still to be named', 'medium'),
     ],
   },
   {
     words: ['fast'],
-    readings: ['Delivered soon', 'Pages that load quickly'],
+    readings: [r('Delivered soon', 'medium'), r('Pages that load quickly', 'medium')],
   },
   {
     words: ['clean', 'minimal'],
     readings: [
-      'Lots of white space and few elements',
-      'A plain layout with little decoration',
-      'Tidy content that is easy to scan',
+      r('Lots of white space and few elements', 'low'),
+      r('A plain layout with little decoration', 'low'),
+      r('Tidy content that is easy to scan', 'medium'),
     ],
   },
   {
     words: ['nice', 'good', 'attractive', 'badhiya', 'accha', 'sundor'],
     readings: [
-      'Matches the client’s own taste, to be shown with examples',
-      'Looks like sites the client admires',
-      'Looks polished by general standards',
+      r('Matches the client’s own taste, to be shown with examples', 'medium'),
+      r('Looks like sites the client admires', 'high'),
+      r('Looks polished by general standards', 'medium'),
     ],
   },
   {
     words: ['professional'],
     readings: [
-      'A corporate look with neutral colours and formal wording',
-      'Trustworthy, with clear contact and about details',
-      'Well finished and free of errors',
+      r('A corporate look with neutral colours and formal wording', 'medium'),
+      r('Trustworthy, with clear contact and about details', 'low'),
+      r('Well finished and free of errors', 'medium'),
     ],
   },
   {
     words: ['user-friendly'],
     readings: [
-      'Simple navigation and clear buttons',
-      'Works well on phones',
-      'Usable by visitors who are not technical',
+      r('Simple navigation and clear buttons', 'low'),
+      r('Works well on phones', 'medium'),
+      r('Usable by visitors who are not technical', 'high'),
     ],
   },
   {
     words: ['premium'],
     readings: [
-      'A luxury look with high-quality photos and refined type',
-      'Positioned at a higher price',
-      'Better quality of service shown on the page',
+      r('A luxury look with high-quality photos and refined type', 'high'),
+      r('Positioned at a higher price', 'medium'),
+      r('Better quality of service shown on the page', 'medium'),
     ],
   },
 ]
