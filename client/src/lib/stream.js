@@ -1,5 +1,7 @@
+import { apiUrl } from './api'
+
 export async function streamAnalysis(text, type, onEvent, signal) {
-  const response = await fetch('/api/analyse', {
+  const response = await fetch(apiUrl('/api/analyse'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, type }),

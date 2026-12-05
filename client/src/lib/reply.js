@@ -1,5 +1,7 @@
+import { apiUrl } from './api'
+
 async function post(path, reply, open, type, signal) {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ reply, open, type }),

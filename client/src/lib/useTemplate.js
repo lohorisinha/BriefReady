@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from './api'
 
 export function useTemplate(type) {
   const [decisions, setDecisions] = useState([])
@@ -7,7 +8,7 @@ export function useTemplate(type) {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch(`/api/template/${type}`, { signal: controller.signal })
+    fetch(apiUrl(`/api/template/${type}`), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('template')
         return response.json()
