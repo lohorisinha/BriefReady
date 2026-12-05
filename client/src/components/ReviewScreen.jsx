@@ -1,22 +1,27 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import OriginalPane from './OriginalPane'
 import BriefPane from './BriefPane'
 import ReadingsPane from './ReadingsPane'
 import QuestionsPane from './QuestionsPane'
+import ScopeScreen from './ScopeScreen'
 import { useTemplate } from '../lib/useTemplate'
 
 export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAsk, onReply, onReceipt }) {
   const { rows, vague, text, activeId, notice, error, finished, masked, asked, log, replyResult } = state
   const { decisions, failed } = useTemplate('website')
+  const [scopeOpen, setScopeOpen] = useState(false)
   const settled = rows.filter((row) => row.status === 'confirmed' && !row.userValue).length
   const added = rows.filter((row) => row.userValue).length
   const total = rows.length || 12
   const canReceipt = finished && rows.length > 0
+  const canScope = canReceipt && settled > 0
 
   const traceRows = useMemo(
     () => rows.map((row) => (row.userValue ? { ...row, start: null, end: null } : row)),
     [rows]
   )
+
+  if (scopeOpen) return <ScopeScreen state={state} onBack={() => setScopeOpen(false)} />
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-8">
@@ -32,6 +37,9 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className="btn btn--ghost" onClick={onEdit}>
             Edit request
+          </button>
+          <button type="button" className="btn btn--ghost" disabled={!canScope} onClick={() => setScopeOpen(true)}>
+            Scope Lock
           </button>
           <button type="button" className="btn" disabled={!canReceipt} onClick={onReceipt}>
             View receipt
