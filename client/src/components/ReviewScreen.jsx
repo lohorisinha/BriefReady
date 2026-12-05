@@ -5,10 +5,11 @@ import ReadingsPane from './ReadingsPane'
 import QuestionsPane from './QuestionsPane'
 import ScopeScreen from './ScopeScreen'
 import { useTemplate } from '../lib/useTemplate'
+import { typeLabel } from '../lib/types'
 
 export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAsk, onReply, onReceipt }) {
-  const { rows, vague, text, activeId, notice, error, finished, masked, asked, log, replyResult } = state
-  const { decisions, failed } = useTemplate('website')
+  const { rows, vague, text, type, activeId, notice, error, finished, masked, asked, log, replyResult } = state
+  const { decisions, failed } = useTemplate(type)
   const [scopeOpen, setScopeOpen] = useState(false)
   const settled = rows.filter((row) => row.status === 'confirmed' && !row.userValue).length
   const added = rows.filter((row) => row.userValue).length
@@ -29,7 +30,7 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
         <div>
           <p className="mono text-xs">[ 02 ] // Review</p>
           <p className="mono mt-1 text-sm" aria-live="polite">
-            {settled} / {total} decisions settled
+            {typeLabel(type)} · {settled} / {total} decisions settled
             {added ? ` · ${added} added by you` : ''}
             {finished ? '' : ' · checking'}
           </p>

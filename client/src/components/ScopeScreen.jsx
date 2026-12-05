@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
 import Mark from './Mark'
+import { typeLabel } from '../lib/types'
 
 export default function ScopeScreen({ state, onBack }) {
-  const { rows, replies } = state
+  const { rows, replies, type } = state
   const generated = useMemo(() => new Date().toLocaleString(), [])
   const agreed = useMemo(() => rows.filter((row) => row.status === 'confirmed' && !row.userValue), [rows])
   const open = useMemo(() => rows.filter((row) => row.userValue || row.status !== 'confirmed'), [rows])
@@ -15,6 +16,7 @@ export default function ScopeScreen({ state, onBack }) {
 
       <div className="receipt-meta mono muted text-xs">
         <span>Generated {generated}</span>
+        <span>Project type: {typeLabel(type)}</span>
         <span>
           {agreed.length} of {rows.length} decisions agreed
         </span>

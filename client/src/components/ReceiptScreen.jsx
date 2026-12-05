@@ -1,11 +1,12 @@
 import { useMemo } from 'react'
 import Mark from './Mark'
+import { typeLabel } from '../lib/types'
 
 const AI_REPLY_USE =
   'Some client replies were read by a Groq-hosted language model. Code checked every quote it returned against the reply text, and its summaries are not verified.'
 
 export default function ReceiptScreen({ state, onBack, onReset }) {
-  const { rows, text, mode, masked, log, replies } = state
+  const { rows, text, mode, masked, log, replies, type } = state
   const generated = useMemo(() => new Date().toLocaleString(), [])
   const isExample = mode === 'example'
   const isLive = mode === 'live'
@@ -52,6 +53,7 @@ export default function ReceiptScreen({ state, onBack, onReset }) {
 
       <div className="receipt-meta mono muted text-xs">
         <span>Generated {generated}</span>
+        <span>Project type: {typeLabel(type)}</span>
         <span>Mode: {mode ?? 'unknown'}</span>
         <span>{source}</span>
         {fromReplies ? (

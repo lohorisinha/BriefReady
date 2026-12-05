@@ -2,10 +2,21 @@ import { useMemo } from 'react'
 import Mark from './Mark'
 import { EXAMPLES } from '../lib/examples'
 import { describeMask, maskText, parseNames } from '../lib/mask'
+import { PROJECT_TYPES } from '../lib/types'
 
 const MAX_CHARS = 5000
 
-export default function InputScreen({ text, names, error, onChange, onNamesChange, onAnalyse, onOpenExample }) {
+export default function InputScreen({
+  text,
+  names,
+  type,
+  error,
+  onChange,
+  onNamesChange,
+  onTypeChange,
+  onAnalyse,
+  onOpenExample,
+}) {
   const ready = text.trim().length >= 5
   const active = EXAMPLES.find((example) => example.text === text) ?? null
   const preview = useMemo(() => maskText(text, parseNames(names)), [text, names])
@@ -15,6 +26,11 @@ export default function InputScreen({ text, names, error, onChange, onNamesChang
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && ready) {
       onAnalyse(text, names)
     }
+  }
+
+  function pickExample(example) {
+    onTypeChange('website')
+    onChange(example.text)
   }
 
   return (
@@ -46,7 +62,25 @@ export default function InputScreen({ text, names, error, onChange, onNamesChang
         <Mark status="missing" />
       </div>
 
-      <label htmlFor="request" className="mono mt-10 block text-xs">
+      <p className="mono mt-10 text-xs" id="project-type-label">
+        Project type
+      </p>
+      <div className="chips mt-2" role="group" aria-labelledby="project-type-label">
+        {PROJECT_TYPES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className="chip"
+            aria-pressed={type === item.id}
+            onClick={() => onTypeChange(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <p className="mono muted mt-2 text-xs">Decides which 12 decisions are checked against the request.</p>
+
+      <label htmlFor="request" className="mono mt-6 block text-xs">
         Client request
       </label>
       <textarea
@@ -90,7 +124,7 @@ export default function InputScreen({ text, names, error, onChange, onNamesChang
         </details>
       ) : null}
 
-      <p className="mono mt-6 text-xs">Try an example</p>
+      <p className="mono mt-6 text-xs">Try an example (website requests)</p>
       <div className="chips" role="group" aria-label="Example requests">
         {EXAMPLES.map((example) => (
           <button
@@ -98,7 +132,7 @@ export default function InputScreen({ text, names, error, onChange, onNamesChang
             type="button"
             className="chip"
             aria-pressed={active?.id === example.id}
-            onClick={() => onChange(example.text)}
+            onClick={() => pickExample(example)}
           >
             {example.title}
           </button>
@@ -120,6 +154,9 @@ export default function InputScreen({ text, names, error, onChange, onNamesChang
           Open pre-checked brief
         </button>
       </div>
+      {active && type !== 'website' ? (
+        <p className="mono muted mt-2 text-xs">The pre-checked brief is a website example, whatever type is selected.</p>
+      ) : null}
 
       <p className="mono muted mt-6 text-xs">
         Analyse sends the masked text to Groq. The pre-checked brief makes no model call. Masking is not perfect, so

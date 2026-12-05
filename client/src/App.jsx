@@ -23,6 +23,7 @@ export default function App() {
     state,
     setText,
     setNames,
+    setProjectType,
     analyse,
     openExample,
     edit,
@@ -60,9 +61,11 @@ export default function App() {
           <InputScreen
             text={state.text}
             names={state.names}
+            type={state.type}
             error={state.error}
             onChange={setText}
             onNamesChange={setNames}
+            onTypeChange={setProjectType}
             onAnalyse={analyse}
             onOpenExample={openExample}
           />
