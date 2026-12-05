@@ -1,0 +1,90 @@
+{
+  "type": "website",
+  "label": "Website",
+  "decisions": [
+    {
+      "id": "purpose_audience",
+      "label": "Purpose and audience",
+      "priority": 1,
+      "question": "What is the site for, and who will use it?",
+      "options": ["Showcase a business or portfolio", "Sell products or services online", "Something else (please describe)"]
+    },
+    {
+      "id": "pages",
+      "label": "Pages",
+      "priority": 2,
+      "question": "How many pages, and which ones?",
+      "options": ["One page", "3 to 5 pages", "6 or more pages"]
+    },
+    {
+      "id": "features",
+      "label": "Features",
+      "priority": 3,
+      "question": "What must the site do?",
+      "options": ["Just show information", "Contact or booking form", "Login, payments or a CMS"]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "priority": 4,
+      "question": "What is the budget for this project?",
+      "options": ["Under a fixed amount I will state", "Flexible, depends on the quote", "Not decided yet"]
+    },
+    {
+      "id": "deadline",
+      "label": "Deadline",
+      "priority": 5,
+      "question": "By what date do you need it live?",
+      "options": ["Within a week", "Within a month", "A specific date I will state"]
+    },
+    {
+      "id": "content_owner",
+      "label": "Who writes the content",
+      "priority": 6,
+      "question": "Who provides the text, images and logo?",
+      "options": ["I will provide everything", "You write it for me", "A mix of both"]
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "priority": 7,
+      "question": "Any required platform or tool?",
+      "options": ["No preference", "WordPress or a site builder", "Custom code"]
+    },
+    {
+      "id": "design_references",
+      "label": "Design references",
+      "priority": 8,
+      "question": "Are there sites whose look you like?",
+      "options": ["Yes, I will send links", "No, use your judgement", "I have a brand guide"]
+    },
+    {
+      "id": "done_definition",
+      "label": "What done looks like",
+      "priority": 9,
+      "question": "How will we both know the work is finished?",
+      "options": ["Live on the domain", "Handed over as files", "Live plus a short handover call"]
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "priority": 10,
+      "question": "How many rounds of changes are included?",
+      "options": ["One round", "Two rounds", "Unlimited until approved"]
+    },
+    {
+      "id": "hosting_domain",
+      "label": "Hosting and domain",
+      "priority": 11,
+      "question": "Do you already have hosting and a domain?",
+      "options": ["Yes, I have both", "I have a domain only", "Neither, please advise"]
+    },
+    {
+      "id": "approver",
+      "label": "Who approves",
+      "priority": 12,
+      "question": "Who gives the final sign-off?",
+      "options": ["Me", "Someone else (please name them)", "A group of people"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+async function post(path, reply, open, signal) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reply, open }),
+    signal,
+  })
+
+  let body = null
+  try {
+    body = await response.json()
+  } catch {
+    body = null
+  }
+
+  if (!response.ok) {
+    throw new Error(typeof body?.error === 'string' ? body.error : 'Something went wrong. Please try again.')
+  }
+
+  if (!Array.isArray(body?.changes) || !Array.isArray(body?.skipped)) {
+    throw new Error('The server sent an unexpected answer.')
+  }
+
+  return body
+}
+
+export function sendReply(reply, open, signal) {
+  return post('/api/reply', reply, open, signal)
+}
+
+export function sendReplyAi(reply, open, signal) {
+  return post('/api/reply/ai', reply, open, signal)
+}
