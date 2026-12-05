@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import OriginalPane from './OriginalPane'
 import BriefPane from './BriefPane'
+import ChecklistPane from './ChecklistPane'
 import ReadingsPane from './ReadingsPane'
 import QuestionsPane from './QuestionsPane'
 import ScopeScreen from './ScopeScreen'
@@ -78,6 +79,7 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
             onSelect={onSelect}
             onSetValue={onSetValue}
           />
+          {finished ? <ChecklistPane rows={rows} decisions={decisions} /> : null}
           {finished ? <ReadingsPane vague={vague} /> : null}
         </div>
       </div>
