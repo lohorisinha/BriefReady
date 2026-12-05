@@ -21,6 +21,11 @@ app.use(express.json({ limit: '20kb' }))
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 30 }))
 app.use('/api/reply/ai', rateLimit({ windowMs: 60_000, limit: 10 }))
 
+function resolveTemplate(type) {
+  if (type === undefined) return getTemplate('website')
+  return getTemplate(type)
+}
+
 function checkReplyBody(body) {
   const reply = typeof body?.reply === 'string' ? body.reply : ''
   const open = Array.isArray(body?.open) ? body.open : []
@@ -32,7 +37,11 @@ function checkReplyBody(body) {
     return { error: `Please keep the reply under ${MAX_REPLY_CHARS} characters.` }
   }
 
-  const template = getTemplate('website')
+  const template = resolveTemplate(body?.type)
+  if (!template) {
+    return { error: 'Unknown project type.' }
+  }
+
   const known = new Set(template.decisions.map((d) => d.id))
   const valid =
     open.length > 0 &&
@@ -87,7 +96,10 @@ app.post('/api/analyse', async (req, res) => {
     return res.status(400).json({ error: `Please keep the request under ${MAX_CHARS} characters.` })
   }
 
-  const template = getTemplate('website')
+  const template = resolveTemplate(req.body?.type)
+  if (!template) {
+    return res.status(400).json({ error: 'Unknown project type.' })
+  }
 
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',

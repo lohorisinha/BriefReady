@@ -1,0 +1,90 @@
+{
+  "type": "design",
+  "label": "Design",
+  "decisions": [
+    {
+      "id": "purpose_audience",
+      "label": "Purpose and audience",
+      "priority": 1,
+      "question": "What is the design for, and who will see it?",
+      "options": ["Promote a business or event", "Part of a product or app", "Something else (please describe)"]
+    },
+    {
+      "id": "deliverables",
+      "label": "Deliverables",
+      "priority": 2,
+      "question": "What exactly do you need designed?",
+      "options": ["A logo or brand identity", "Posters, banners or social posts", "Screens or a full UI design"]
+    },
+    {
+      "id": "formats_sizes",
+      "label": "Formats and sizes",
+      "priority": 3,
+      "question": "Which sizes and file formats do you need?",
+      "options": ["Digital only", "Print only", "Both digital and print"]
+    },
+    {
+      "id": "brand_assets",
+      "label": "Brand assets",
+      "priority": 4,
+      "question": "Do you already have a logo, colours or a brand guide?",
+      "options": ["Yes, I will share them", "Partly", "No, start from scratch"]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "priority": 5,
+      "question": "What is the budget for this project?",
+      "options": ["Under a fixed amount I will state", "Flexible, depends on the quote", "Not decided yet"]
+    },
+    {
+      "id": "deadline",
+      "label": "Deadline",
+      "priority": 6,
+      "question": "By what date do you need the final files?",
+      "options": ["Within a week", "Within a month", "A specific date I will state"]
+    },
+    {
+      "id": "style_references",
+      "label": "Style references",
+      "priority": 7,
+      "question": "Are there designs whose look you like?",
+      "options": ["Yes, I will send examples", "No, use your judgement", "Follow my brand guide"]
+    },
+    {
+      "id": "copy_owner",
+      "label": "Text and images",
+      "priority": 8,
+      "question": "Who provides the text and photos?",
+      "options": ["I will provide everything", "You source them for me", "A mix of both"]
+    },
+    {
+      "id": "done_definition",
+      "label": "What done looks like",
+      "priority": 9,
+      "question": "How will we both know the work is finished?",
+      "options": ["Final files delivered", "Approved by me in writing", "Delivered plus a short handover call"]
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "priority": 10,
+      "question": "How many rounds of changes are included?",
+      "options": ["One round", "Two rounds", "Unlimited until approved"]
+    },
+    {
+      "id": "usage_rights",
+      "label": "Source files and usage",
+      "priority": 11,
+      "question": "Do you need the editable source files, and where will the design be used?",
+      "options": ["Final files only", "Source files included", "Source files and full usage rights"]
+    },
+    {
+      "id": "approver",
+      "label": "Who approves",
+      "priority": 12,
+      "question": "Who gives the final sign-off?",
+      "options": ["Me", "Someone else (please name them)", "A group of people"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "type": "app",
+  "label": "App",
+  "decisions": [
+    {
+      "id": "purpose_audience",
+      "label": "Purpose and audience",
+      "priority": 1,
+      "question": "What is the app for, and who will use it?",
+      "options": ["A tool for my own business", "A product for the public", "Something else (please describe)"]
+    },
+    {
+      "id": "platforms",
+      "label": "Platforms",
+      "priority": 2,
+      "question": "Where should it run?",
+      "options": ["Android only", "iPhone only", "Android, iPhone and web"]
+    },
+    {
+      "id": "core_features",
+      "label": "Core features",
+      "priority": 3,
+      "question": "What are the three most important things it must do?",
+      "options": ["Show and browse information", "Take orders, bookings or payments", "Chat, feeds or user content"]
+    },
+    {
+      "id": "accounts_data",
+      "label": "Accounts and data",
+      "priority": 4,
+      "question": "Do users need to log in, and what data is stored?",
+      "options": ["No login needed", "Login with email or phone", "Login plus saved personal data"]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "priority": 5,
+      "question": "What is the budget for this project?",
+      "options": ["Under a fixed amount I will state", "Flexible, depends on the quote", "Not decided yet"]
+    },
+    {
+      "id": "deadline",
+      "label": "Deadline",
+      "priority": 6,
+      "question": "By what date do you need the first version?",
+      "options": ["Within a month", "Within three months", "A specific date I will state"]
+    },
+    {
+      "id": "design_assets",
+      "label": "Design and content",
+      "priority": 7,
+      "question": "Who provides the screen designs, text and images?",
+      "options": ["I will provide everything", "You design it for me", "A mix of both"]
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations",
+      "priority": 8,
+      "question": "Does it need to connect to other services?",
+      "options": ["No integrations", "Payments or maps", "An existing system or API I will name"]
+    },
+    {
+      "id": "done_definition",
+      "label": "What done looks like",
+      "priority": 9,
+      "question": "How will we both know the work is finished?",
+      "options": ["Published in the app store", "A working build handed over", "Live plus a short handover call"]
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "priority": 10,
+      "question": "How many rounds of changes are included?",
+      "options": ["One round", "Two rounds", "Unlimited until approved"]
+    },
+    {
+      "id": "store_hosting",
+      "label": "Store and hosting accounts",
+      "priority": 11,
+      "question": "Who owns the app store accounts and the server?",
+      "options": ["I already have them", "Please set them up for me", "Not sure, please advise"]
+    },
+    {
+      "id": "approver",
+      "label": "Who approves",
+      "priority": 12,
+      "question": "Who gives the final sign-off?",
+      "options": ["Me", "Someone else (please name them)", "A group of people"]
+    }
+  ]
+}
