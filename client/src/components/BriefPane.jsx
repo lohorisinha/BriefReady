@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Mark from './Mark'
+import QTag from './QTag'
 import { resolveChoice } from '../lib/options'
+import { questionNumbers } from '../lib/questions'
 
 const MAX_VALUE = 300
 const LETTERS = 'abcdefgh'
 
-export default function BriefPane({ rows, decisions, activeId, onSelect, onSetValue }) {
+export default function BriefPane({ rows, decisions, asked, finished, activeId, onSelect, onSetValue }) {
   const [editingId, setEditingId] = useState(null)
   const [draft, setDraft] = useState('')
   const [formError, setFormError] = useState(null)
+  const numbers = useMemo(
+    () => (finished ? questionNumbers(rows, decisions, asked) : new Map()),
+    [finished, rows, decisions, asked]
+  )
 
   function startEdit(row) {
     setEditingId(row.id)
@@ -60,6 +66,7 @@ export default function BriefPane({ rows, decisions, activeId, onSelect, onSetVa
             <span className="mono text-xs">{String(index + 1).padStart(2, '0')}</span>
             <span>
               <span className="ledger-label">{row.label}</span>
+              {numbers.has(row.id) ? <QTag number={numbers.get(row.id)} /> : null}
               {row.status === 'checking' ? <span className="ledger-quote">checking…</span> : null}
               {!edited && row.status === 'missing' ? <span className="ledger-quote">To be confirmed</span> : null}
               {showValue ? <span className="ledger-value">{value}</span> : null}

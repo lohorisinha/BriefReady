@@ -104,6 +104,8 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
           <BriefPane
             rows={rows}
             decisions={decisions}
+            asked={asked}
+            finished={finished}
             activeId={activeId}
             onSelect={onSelect}
             onSetValue={onSetValue}

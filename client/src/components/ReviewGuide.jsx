@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Mark from './Mark'
+import QTag from './QTag'
 import './ReviewGuide.css'
 
 const SEEN_KEY = 'briefready:guide:v1'
@@ -31,7 +32,7 @@ const STEPS = [
   },
   {
     title: 'Ask only what is still open',
-    body: 'Copy all questions at the bottom and send them to the client. When they reply with something like 1b, 2a, 3 Friday, paste it in and press Apply reply, or Read with AI for free-form answers.',
+    body: 'Copy all questions at the bottom and send them to the client. Each open line carries a Q tag so you can match it to its question. When they reply with something like 1b, 2a, 3 Friday, paste it in and press Apply reply, or Read with AI for free-form answers.',
   },
   {
     title: 'Lock it in',
@@ -91,6 +92,12 @@ export default function ReviewGuide() {
                 <li>
                   <Mark status="missing" />
                   <span>Never mentioned. It becomes a question.</span>
+                </li>
+                <li>
+                  <span>
+                    <QTag number={3} />
+                  </span>
+                  <span>This line is question 3 in the Questions list. Reply with 3b to answer it.</span>
                 </li>
                 <li>
                   <Mark status="user" />

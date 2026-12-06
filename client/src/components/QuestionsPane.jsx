@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import Mark from './Mark'
+import { buildQuestions, numberFor } from '../lib/questions'
 
 const LETTERS = 'abcdefgh'
 const MAX_REPLY = 2000
@@ -16,16 +17,6 @@ const REASONS = {
   unverified: 'the quote could not be found in the client’s reply',
 }
 
-function buildQuestions(rows, decisions) {
-  const byId = new Map(decisions.map((decision) => [decision.id, decision]))
-
-  return rows
-    .filter((row) => row.status !== 'checking' && (row.status !== 'confirmed' || row.userValue))
-    .map((row) => ({ row, decision: byId.get(row.id) }))
-    .filter((item) => item.decision)
-    .sort((a, b) => a.decision.priority - b.decision.priority)
-}
-
 function formatForClient(items) {
   const lines = ['Hi, a few quick questions so I get this right:', '']
 
@@ -39,11 +30,6 @@ function formatForClient(items) {
 
   lines.push('You can reply like: 1b, 2a, 3 Friday')
   return lines.join('\n')
-}
-
-function numberFor(id, index, asked) {
-  const at = asked.indexOf(id)
-  return at >= 0 ? at + 1 : asked.length + index + 1
 }
 
 export default function QuestionsPane({
@@ -170,7 +156,7 @@ export default function QuestionsPane({
             onKeyDown={handleReplyKeyDown}
           />
           <p className="mono muted mt-2 text-xs">
-            Numbers match the Questions list above, not the brief rows. A letter picks that option. Anything else after
+            Numbers match the Q tags on the brief rows and the Questions list above. A letter picks that option. Anything else after
             a number is taken as the client’s own words. If the client pasted the questions back, keep only the one
             option line they chose under each. Emails, phone numbers and listed names are masked.
           </p>
