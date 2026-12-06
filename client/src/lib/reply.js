@@ -8,7 +8,7 @@ async function post(path, reply, open, type, signal) {
     signal,
   })
 
-  let body = null
+  let body
   try {
     body = await response.json()
   } catch {
