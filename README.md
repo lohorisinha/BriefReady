@@ -3,7 +3,7 @@
 BriefReady turns a vague client request into a clear brief. You paste a request, and it shows what the client actually said, what is unclear, and what is missing, with the client's own words as proof for every line.
 
 - **Live site:** https://teamasterisk-briefready.vercel.app
-- **Team:** Asterisk (solo team)
+- **Team:** Asterisk
 - **Name:** Lohori Sinha
 - **Event:** CodeAstra India 2026 by We Code Coders, Round 2 (The Build)
 
@@ -47,14 +47,12 @@ BriefReady makes the gaps visible before work starts. Its one rule: nothing is m
 - Q tags on brief rows that match the numbers in the questions list, so "3b" in a reply points at one line
 - Wake-up handling: the app pings the server when it loads, and shows a notice if analysis is slow
 
-## What is not built yet
+## Planned for Round 3
 
-These are planned for Round 3:
-
-- Scope Lock change-request check, which suggests whether a new client message is inside the agreed scope
-- Video and writing templates
-- Hinglish testing on real messages
-- Reliability fixes and an accessibility pass
+- Scope Lock change-request check: suggests whether a new client message sits inside the agreed scope or is a change request, tied to the agreed lines. The user confirms the verdict
+- Request-aware Possible readings, replacing the fixed list
+- Video and Writing templates, more Hinglish and Bengali phrases, tested on real messages
+- Reliability fixes, an accessibility pass and a labelled English gloss for Hinglish quotes
 
 ## Tech and how it is built
 
@@ -207,7 +205,7 @@ Client (Vercel, root directory `client`):
 
 ## Contribution
 
-Asterisk is a one-person team. I, Lohori Sinha, built the AI pipeline, the verification layer, the client, the tests and the documentation.
+Asterisk is a one-person team. Lohori Sinha built the AI pipeline, the verification layer, the client, the tests and the documentation.
 
 ## Project layout
 
