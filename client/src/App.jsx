@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useBrief } from './lib/useBrief'
+import { warmServer } from './lib/warmup'
 import InputScreen from './components/InputScreen'
 import ReviewScreen from './components/ReviewScreen'
 import ReceiptScreen from './components/ReceiptScreen'
@@ -35,6 +37,10 @@ export default function App() {
     backToReview,
     reset,
   } = useBrief()
+
+  useEffect(() => {
+    warmServer()
+  }, [])
 
   const usedAi = state.replies.some((item) => item.via === 'ai')
 
