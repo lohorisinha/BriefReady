@@ -124,7 +124,7 @@ export default function InputScreen({
         </details>
       ) : null}
 
-      <p className="mono mt-6 text-xs">Try an example (website requests)</p>
+      <p className="mono mt-6 text-xs">Try an example (synthetic website requests)</p>
       <div className="chips" role="group" aria-label="Example requests">
         {EXAMPLES.map((example) => (
           <button

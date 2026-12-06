@@ -197,7 +197,7 @@ function reducer(state, action) {
         vague: action.vague,
         mode: 'example',
         finished: true,
-        notice: 'Pre-checked example. No model was used.',
+        notice: 'Pre-checked synthetic example. No model was used.',
       }
     case 'fail':
       return {

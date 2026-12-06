@@ -3,7 +3,7 @@
 BriefReady turns a vague client request into a clear brief. You paste a request, and it shows what the client actually said, what is unclear, and what is missing, with the client's own words as proof for every line.
 
 - **Live site:** https://teamasterisk-briefready.vercel.app
-- **Team:** Asterisk
+- **Team:** Asterisk (solo team)
 - **Name:** Lohori Sinha
 - **Event:** CodeAstra India 2026 by We Code Coders, Round 2 (The Build)
 
