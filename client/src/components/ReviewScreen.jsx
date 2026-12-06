@@ -5,6 +5,7 @@ import ChecklistPane from './ChecklistPane'
 import ReadingsPane from './ReadingsPane'
 import QuestionsPane from './QuestionsPane'
 import ScopeScreen from './ScopeScreen'
+import ReviewGuide from './ReviewGuide'
 import { useTemplate } from '../lib/useTemplate'
 import { typeLabel } from '../lib/types'
 import { buildChecklist, formatBrief } from '../lib/checklist'
@@ -61,6 +62,8 @@ export default function ReviewScreen({ state, onSelect, onEdit, onSetValue, onAs
           </button>
         </div>
       </div>
+
+      <ReviewGuide />
 
       {masked ? (
         <p role="status" className="notice mt-4">

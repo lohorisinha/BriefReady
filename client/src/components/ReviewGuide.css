@@ -1,0 +1,94 @@
+.guide {
+  margin-top: 1rem;
+}
+
+.guide-body {
+  margin-top: 0.75rem;
+  border: 1px dashed var(--color-ink);
+  padding: 1rem 1.25rem;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .guide-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.guide-legend,
+.guide-steps,
+.guide-try-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-legend li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgb(17 17 17 / 0.15);
+  font-size: 0.875rem;
+}
+
+.guide-legend .mark {
+  justify-self: start;
+}
+
+.guide-legend .seg {
+  justify-self: start;
+}
+
+.guide-steps {
+  counter-reset: guide;
+}
+
+.guide-steps li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.4rem 0 0.6rem 2rem;
+  border-bottom: 1px solid rgb(17 17 17 / 0.15);
+  font-size: 0.875rem;
+  counter-increment: guide;
+}
+
+.guide-steps li::before {
+  content: counter(guide, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.guide-try {
+  margin-top: 1.5rem;
+}
+
+.guide-try-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .guide-try-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.guide-try-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
