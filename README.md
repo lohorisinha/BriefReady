@@ -43,6 +43,9 @@ BriefReady makes the gaps visible before work starts. Its one rule: nothing is m
 - Pre-checked example briefs that need no AI, so the product can always be demonstrated
 - Limited rules-only mode if the AI service is unavailable
 - Brief saved in the browser so a refresh does not lose it
+- A "How to read this screen" guide on the review page, open on a first visit and reopenable any time
+- Q tags on brief rows that match the numbers in the questions list, so "3b" in a reply points at one line
+- Wake-up handling: the app pings the server when it loads, and shows a notice if analysis is slow
 
 ## What is not built yet
 
@@ -162,6 +165,21 @@ cd client && npm test
 Server settings (`server/.env`): `PORT`, `GROQ_API_KEY`, `GROQ_MODEL`, `CORS_ORIGINS`, `TRUST_PROXY`.
 Client setting (`client/.env`, optional): `VITE_API_URL`.
 
+## Deploy
+
+Server (Render web service, root directory `server`, start command `npm start`):
+
+- `GROQ_API_KEY`: your Groq key
+- `GROQ_MODEL`: optional, defaults to `openai/gpt-oss-120b`
+- `CORS_ORIGINS`: the client address, for example `https://teamasterisk-briefready.vercel.app`
+- `TRUST_PROXY`: `1`, so rate limits count each visitor and not the host's proxy
+
+Client (Vercel, root directory `client`):
+
+- `VITE_API_URL`: the server address, for example `https://your-api.onrender.com`. It is read at build time, so redeploy after changing it.
+
+`/api/health` returns `{ "ok": true }` and is what the client calls to wake the server.
+
 ## Changes from the Round 1 plan
 
 - The model is `openai/gpt-oss-120b` on Groq, not a Llama model as first planned.
@@ -185,11 +203,11 @@ Client setting (`client/.env`, optional): `VITE_API_URL`.
 - **Boilerplate:** the client was started from the Vite React starter template.
 - **Fonts:** Instrument Serif, JetBrains Mono and Work Sans from Google Fonts.
 - **Data:** no datasets and no scraping. The only data is the pasted request and the hand-written templates in `server/templates`.
-- **Hosting:** the client is deployed on Vercel.
+- **Hosting:** the client is deployed on Vercel and the API on Render's free tier. The API sleeps after 15 idle minutes, so the first request after a quiet spell can take about a minute.
 
 ## Contribution
 
-Asterisk is a one-person team. Lohori Sinha built the AI pipeline, the verification layer, the client, the tests and the documentation.
+Asterisk is a one-person team. I, Lohori Sinha, built the AI pipeline, the verification layer, the client, the tests and the documentation.
 
 ## Project layout
 
